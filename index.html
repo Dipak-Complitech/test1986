@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ઇ-સ્ટેમ્પીંગ રિઝર્વ ફોર્મ</title>
+  <style>
+    :root {
+      --line: #111;
+      --text: #111;
+      --muted: #444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans Gujarati", "Shruti", "Mukta", sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: var(--text);
+      padding: 24px 12px 48px;
+    }
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      margin: 0 0 16px;
+      background: #0f6fff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .no-print:active { transform: translateY(1px); }
+
+    .page {
+      width: 900px;
+      max-width: 100%;
+      margin: 0 auto 24px;
+      background: #fff;
+      border: 1.4px solid var(--line);
+      padding: 18px 18px 28px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+      position: relative;
+    }
+    .page + .page { page-break-before: always; }
+
+    .top-header {
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+    .top-header .small { font-size: 13px; font-weight: 600; }
+    .top-header .name { font-size: 22px; font-weight: 800; }
+    .top-header .sub { font-size: 13px; }
+    .top-header .acc { font-size: 13px; font-weight: 700; margin-top: 4px; }
+
+    .flex-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .flex-row .label { min-width: 120px; font-weight: 700; }
+
+    .field-line {
+      flex: 1;
+      border-bottom: 1px solid var(--line);
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+      padding: 2px 6px;
+    }
+    input, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      padding: 2px;
+    }
+    textarea { resize: vertical; min-height: 32px; }
+
+    .boxed-section {
+      border: 1.3px solid var(--line);
+      padding: 12px 10px 10px;
+      margin-top: 8px;
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: 14px;
+      margin: 8px 0 6px;
+      text-decoration: underline;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 6px 12px;
+      margin: 6px 0;
+      align-items: center;
+      font-size: 14px;
+    }
+    .check-grid label { display: inline-flex; align-items: center; gap: 6px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .amount-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+      margin: 6px 0;
+      align-items: center;
+    }
+
+    .signature {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 28px;
+      font-weight: 700;
+    }
+    .signature .line {
+      border-top: 1px solid var(--line);
+      min-width: 180px;
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .center-title { text-align: center; font-weight: 800; margin: 10px 0; }
+
+    table.meta {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px;
+    }
+    table.meta th, table.meta td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .notes { font-size: 14px; line-height: 1.55; }
+    .notes .item { display: flex; gap: 6px; }
+    .notes .num { font-weight: 700; min-width: 24px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .page { width: 100%; margin: 0; box-shadow: none; border: 1px solid #000; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <button class="no-print" onclick="window.print()">🖨️ પ્રિન્ટ</button>
+
+  <div class="page" id="front">
+    <div class="top-header">
+      <div class="small">ફોર્મ નં. ૩ (નિયમ-૧૨) ઇ-સ્ટેમ્પીંગ રિઝર્વ ફોર્મ</div>
+      <div class="name">વિનોદ ડી. પટેલ (અધિકૃત એક નોટરી)</div>
+      <div class="sub">એ-૧, ભૂમિ પ્રાઇડ, નિકોલ ગામડી, નિકોલ રીંગ રોડ, નિકોલ ડી. આર, અમદાવાદ - ૩૮૨૩૫૦</div>
+      <div class="sub">મો. ૯૪૨૭૧૦૬૨૮૦ / ૯૭૨૫૯૯૦૪૭૦</div>
+      <div class="acc">ACC ID No.: GJ13344811</div>
+    </div>
+
+    <div class="boxed-section">
+      <div class="flex-row">
+        <div class="label">તારીખ</div>
+        <div class="field-line"><input type="date" aria-label="તારીખ"></div>
+        <div class="label" style="min-width:140px;">રિઝર્વ ડ્યૂટિ નંબર</div>
+        <div class="field-line"><input type="text" aria-label="રિઝર્વ ડ્યૂટિ નંબર"></div>
+        <label style="display:flex;align-items:center;gap:6px;min-width:140px;">
+          <input type="checkbox"> ગોત્રીય પત્રક
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;">
+          <input type="checkbox"> નવી નોધણી પત્રક
+        </label>
+      </div>
+
+      <div class="flex-row">
+        <div class="label">રિઝર્વનું હેતુ / સ્ટેમ્પ પત્રક</div>
+        <div class="field-line"><input type="text" aria-label="રિઝર્વનું હેતુ"></div>
+        <div class="label" style="min-width:140px;">રકમ (રુ.)</div>
+        <div class="field-line"><input type="number" aria-label="રકમ" step="0.01"></div>
+      </div>
+
+      <div class="section-title">પ્રથમ પક્ષકારની માહિતી</div>
+      <div class="flex-row">
+        <div class="label">નામ</div>
+        <div class="field-line"><input type="text" aria-label="પ્રથમ પક્ષકાર નામ"></div>
+      </div>
+      <div class="flex-row">
+        <div class="label">સરનામું અને મોબાઇલ નંબર #</div>
+        <div class="field-line"><textarea aria-label="પ્રથમ પક્ષકાર સરનામું"></textarea></div>
+      </div>
+
+      <div class="section-title">બીજા પક્ષકારની માહિતી</div>
+      <div class="flex-row">
+        <div class="label">નામ</div>
+        <div class="field-line"><input type="text" aria-label="બીજા પક્ષકાર નામ"></div>
+      </div>
+      <div class="flex-row">
+        <div class="label">સરનામું અને મોબાઇલ નંબર #</div>
+        <div class="field-line"><textarea aria-label="બીજા પક્ષકાર સરનામું"></textarea></div>
+      </div>
+
+      <div class="section-title">રિઝર્વ ડ્યૂટિ ચુકવણી કરવાની વિગત</div>
+      <div class="check-grid">
+        <label><input type="checkbox"> બેંક પ્રકાશ અને રોકડ ચુકવણી</label>
+        <label><input type="checkbox"> ચેક</label>
+        <label><input type="checkbox"> ડીડી</label>
+        <label><input type="checkbox"> ઇલેક્ટ્રોનિક/ડેબિટ/ક્રેડિટ કાર્ડ દ્વારા ચુકવણી</label>
+      </div>
+      <div class="amount-row">
+        <div class="flex-row" style="margin:0;">
+          <div class="label" style="min-width:150px;">ચુકવણી/ટ્રાન્ઝેકશન નંબર</div>
+          <div class="field-line"><input type="text" aria-label="ટ્રાન્ઝેકશન નંબર"></div>
+        </div>
+        <div class="flex-row" style="margin:0;">
+          <div class="label" style="min-width:150px;">તારીખ</div>
+          <div class="field-line"><input type="date" aria-label="ચુકવણી તારીખ"></div>
+        </div>
+      </div>
+
+      <div class="flex-row">
+        <div class="label">રૂ. રિઝર્વ ડ્યૂટિ રકમ</div>
+        <div class="field-line"><input type="number" aria-label="રિઝર્વ ડ્યૂટિ રકમ" step="0.01"></div>
+        <div class="label" style="min-width:170px;">રૂપિયામાં (અક્ષરે)</div>
+        <div class="field-line"><input type="text" aria-label="અક્ષરી રકમ"></div>
+      </div>
+
+      <div class="flex-row" style="margin-top:8px;">
+        <div class="label" style="min-width:150px;">રૂ. રિઝર્વ ડ્યૂટિ રકમ</div>
+        <div class="field-line"><input type="text" aria-label="રિઝર્વ ડ્યૂટિ રકમ લખવાની"></div>
+        <div class="label" style="min-width:120px;">રૂપિયા</div>
+        <div class="field-line"><input type="text" aria-label="રૂપિયામાં લખવાની"></div>
+      </div>
+      <div style="font-size:13px; margin-top:4px; color:var(--muted);">
+        (આ રિઝર્વ સેન્ટર / ACC માટે લખવાની છે) • (સુરક્ષા માટે પાવતી જોડો)
+      </div>
+
+      <div class="signature">
+        <div class="line">(સહી અને ACC મૂકો)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="back">
+    <div class="center-title">BACK</div>
+    <div class="section-title" style="text-decoration:none; text-align:left;">એ.સી.સી. / ઓફિસ ઉપયોગ માટે</div>
+    <table class="meta">
+      <tr>
+        <th style="width:180px;">SUBIN - GJ</th>
+        <td style="width:330px;">
+          <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+            <input type="text" aria-label="SUBIN" maxlength="1">
+          </div>
+        </td>
+        <th style="width:160px;">USER Signature</th>
+      </tr>
+      <tr>
+        <th>IN - GJ</th>
+        <td>
+          <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+            <input type="text" aria-label="INGJ" maxlength="1">
+          </div>
+        </td>
+        <th>SUPERVISOR Signature</th>
+      </tr>
+    </table>
+
+    <div class="section-title" style="text-decoration:underline;">સૂચના :</div>
+    <div class="notes">
+      <div class="item"><div class="num">(૧)</div><div>"નિશાની" કોડ વિના વિધિ ફરજિયાત ભરવાની રહેશે. # (નિશાની) ACC / રિઝર્વ કોડ તથા રિઝર્વ રકમ લખવી રહેશે. અત્રે પ્રદર્શિત દસ્તાવેજિત તમામ ACC સંબંધિત માહિતી આપવી, જ્યાં જરૂર હોય ત્યાં "ની" નોંધ કરવી.</div></div>
+      <div class="item"><div class="num">(૨)</div><div>ઇ-સ્ટેમ્પીંગ સેન્ટર દ્વારા આપેલ રિઝર્વ ઇ-સ્ટેમ્પ રસીદની શ્રેણી મેળવવા માટે સેન્ટર/ઓફિસના અધિકૃત કર્મચારીનો સંપર્ક કરવો.</div></div>
+      <div class="item"><div class="num">(૩)</div><div>અરજદાર/ચુકવનાર અને રિઝર્વ ડ્યૂટિ રકમ વિશે કરેલ માહિતી ગુજરાત સ્ટેમ્પ અધિનિયમ, ૧૮૯૯ મુજબ પ્રામાણિક કરેલ હોવી જોઈએ.</div></div>
+      <div class="item"><div class="num">(૪)</div><div>રિઝર્વ સ્ટેમ્પની સ્થિતિ જાણવા માટે "www.shcilestamp.com" પર જઈ અથવા e-Stamping એપ્લિકેશન દ્વારા કરી શકાશે.</div></div>
+    </div>
+  </div>
+</body>
+</html>
